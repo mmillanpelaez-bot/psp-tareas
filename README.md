@@ -9,7 +9,7 @@ Módulo Programación de Servicios y Procesos · CFGS DAM 2 · Curso 2026-2027
 psp-tareas/
 ├── UD1-procesos/       tarea01 ... tarea05
 ├── UD2-hilos/          tarea06 ... tarea22
-└── UD3-comunicaciones/ tarea23 ... 
+└── UD3-sincronización/ tarea23 ... 
 ```
 
 ## Cómo compilar y ejecutar una tarea
@@ -48,4 +48,4 @@ java Tarea13
 | 20 | Productor-consumidor con cola | `UD2-hilos` |
 | 21 | Consonantes con pool de hilos | `UD2-hilos` |
 | 22 | Pizzería con pool de hilos | `UD2-hilos` |
-| 23 | Resolutor de nombres | `UD3-comunicaciones` |
+| 23 | Resolutor de nombres | `UD3-sincronización` |
