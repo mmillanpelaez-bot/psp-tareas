@@ -1,12 +1,14 @@
 package tarea24;
 
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.ExecutorService;
@@ -144,16 +146,18 @@ public class ResolutorPremium {
     }
 
     private static List<String> leerDominios() {
-        try {
-            Path path = Path.of(RUTA_FICHERO);
-            if (!Files.exists(path)) {
-                System.out.println("Error: No se encuentra el fichero '" + RUTA_FICHERO + "' en la raíz del proyecto.");
+        try (InputStream is = ResolutorPremium.class.getResourceAsStream(RUTA_FICHERO)) {
+            if (is == null) {
+                System.out.println("Error: No se encuentra '" + RUTA_FICHERO + "' junto a " + ResolutorPremium.class.getSimpleName() + ".java");
                 return List.of();
             }
-            return Files.readAllLines(path).stream()
-                    .map(String::trim)
-                    .filter(linea -> !linea.isEmpty() && !linea.startsWith("#"))
-                    .collect(Collectors.toList());
+
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+                return br.lines()
+                        .map(String::trim)
+                        .filter(linea -> !linea.isEmpty() && !linea.startsWith("#"))
+                        .collect(Collectors.toList());
+            }
         } catch (IOException e) {
             System.out.println("Error leyendo el fichero: " + e.getMessage());
             return List.of();
